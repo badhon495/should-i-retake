@@ -1,20 +1,27 @@
 {
   "name": "Should I Retake? - BRACU Retake Calculator",
   "short_name": "BRACU Retake",
-  "description": "BRACU retake calculator for BRAC University students. Understand retake policy, analyze grades, and determine if you should retake or repeat courses.",
+  "description": "CGPA and retake calculator for BRAC University students.",
   "start_url": "/should-i-retake/",
   "scope": "/should-i-retake/",
   "display": "standalone",
-  "background_color": "#24273a",
-  "theme_color": "#8dd3e3",
+  "background_color": "#f5cbd3",
+  "theme_color": "#f5cbd3",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50%25' y='65%25' font-size='70' text-anchor='middle' fill='%238dd3e3' font-family='sans-serif' font-weight='bold'%3ERe%3C/text%3E%3C/svg%3E",
+      "src": "favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
     }
   ],
-  "categories": ["education", "utilities"],
-  "lang": "en",
-  "orientation": "portrait-primary"
+  "categories": [
+    "education",
+    "utilities"
+  ],
+  "lang": "en"
 }

@@ -1,35 +1,38 @@
 (function () {
     'use strict';
 
-    const JSPDF_URL = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
-    const AUTOTABLE_URL = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js';
+    const CDN = 'https://cdn.jsdelivr.net/npm';
+    const JSPDF = [`${CDN}/jspdf@4.2.1/dist/jspdf.umd.min.js`, 'sha384-qovJwSBbRDPP5cEjCp8S0UP66wrvnjaa60XMOGzTNanrThcrGfXfnZkvgY8N1KT3'];
+    const AUTOTABLE = [`${CDN}/jspdf-autotable@5.0.9/dist/jspdf.plugin.autotable.min.js`, 'sha384-A77YsHWitrPuAj8E0AuB033EXzymUxIajnWKPzrrzqFoYYSCEpFennDUjMG2R1L3'];
     const LOGO_PATH = 'brac_logo.png';
 
-    let pdfLibsPromise = null;
+    const scripts = new Map();
     let logoDataUrlPromise = null;
 
-    function loadScript(url) {
-        return new Promise((resolve, reject) => {
-            const script = document.createElement('script');
-            script.src = url;
-            script.onload = () => resolve();
-            script.onerror = () => reject(new Error(`Failed to load ${url}`));
-            document.head.appendChild(script);
-        });
+    /** Load a CDN script once. A failed load is forgotten so the next call retries. */
+    function loadScript(url, integrity) {
+        if (!scripts.has(url)) {
+            scripts.set(url, new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                if (url.endsWith('.mjs')) script.type = 'module';
+                script.src = url;
+                script.integrity = integrity;
+                script.crossOrigin = 'anonymous';
+                script.onload = () => resolve();
+                script.onerror = () => {
+                    scripts.delete(url);
+                    script.remove();
+                    reject(new Error(`Failed to load ${url}`));
+                };
+                document.head.appendChild(script);
+            }));
+        }
+        return scripts.get(url);
     }
 
-    function loadPdfLibraries() {
-        if (!pdfLibsPromise) {
-            pdfLibsPromise = (async () => {
-                if (typeof window.jspdf === 'undefined') {
-                    await loadScript(JSPDF_URL);
-                }
-                if (typeof window.jspdf.jsPDF.API.autoTable === 'undefined') {
-                    await loadScript(AUTOTABLE_URL);
-                }
-            })();
-        }
-        return pdfLibsPromise;
+    async function loadPdfLibraries() {
+        await loadScript(...JSPDF);
+        await loadScript(...AUTOTABLE); // plugin: needs jsPDF to exist first
     }
 
     function loadLogoDataUrl() {
@@ -47,6 +50,7 @@
                 }))
                 .catch(err => {
                     console.error('Could not load BRAC logo for PDF export:', err);
+                    logoDataUrlPromise = null;
                     return null;
                 });
         }
@@ -391,6 +395,7 @@
     }
 
     window.GradeSheetPDF = {
+        loadScript,
         loadPdfLibraries,
         loadLogoDataUrl,
         generateGradeSheetPDF

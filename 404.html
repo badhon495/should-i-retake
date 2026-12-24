@@ -2,121 +2,48 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- SEO Meta Tags -->
-    <title>404 - Page Not Found | BRACU Retake Calculator</title>
-    <meta name="description" content="Page not found. Go back to BRACU retake calculator to analyze grades and determine if you should retake or repeat courses.">
-    <meta name="robots" content="noindex, follow">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page not found | Should I Retake?</title>
+    <meta name="description" content="This page does not exist.">
     <meta name="author" content="Badhon">
-    
-    <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="404 - Page Not Found | BRACU CGPA Calculator">
-    <meta property="og:description" content="The page you're looking for doesn't exist. Go back to BRACU CGPA Calculator to analyze your grades and determine if you should retake courses.">
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#f5cbd3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#171c3a" media="(prefers-color-scheme: dark)">
+
+    <link rel="preload" href="/should-i-retake/archivo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/should-i-retake/styles.css">
+    <link rel="icon" href="/should-i-retake/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="/should-i-retake/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/should-i-retake/apple-touch-icon.png">
+    <link rel="manifest" href="/should-i-retake/manifest.json">
+
+    <meta property="og:title" content="Page not found | Should I Retake?">
+    <meta property="og:description" content="This page does not exist.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://badhon495.github.io/should-i-retake/404.html">
-    <meta property="og:site_name" content="Should I Retake? - BRACU CGPA Calculator">
-    <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 630'%3E%3Crect width='1200' height='630' fill='%2324273a'/%3E%3Ctext x='600' y='370' font-size='300' text-anchor='middle' fill='%238dd3e3' font-family='sans-serif' font-weight='bold'%3ERe%3C/text%3E%3C/svg%3E">
-    
-    <!-- Twitter Card Meta Tags -->
+    <meta property="og:url" content="https://badhon495.github.io/should-i-retake/">
+    <meta property="og:site_name" content="Should I Retake?">
+    <meta property="og:image" content="https://badhon495.github.io/should-i-retake/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Should I Retake? A grade sheet with one grade changed from F to B+ in blue pen.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="404 - Page Not Found | BRACU CGPA Calculator">
-    <meta name="twitter:description" content="The page you're looking for doesn't exist. Go back to BRACU CGPA Calculator.">
-    <meta name="twitter:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 630'%3E%3Crect width='1200' height='630' fill='%2324273a'/%3E%3Ctext x='600' y='370' font-size='300' text-anchor='middle' fill='%238dd3e3' font-family='sans-serif' font-weight='bold'%3ERe%3C/text%3E%3C/svg%3E">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="favicon-32x32.png" sizes="32x32">
-    <link rel="icon" type="image/png" href="favicon-16x16.png" sizes="16x16">
-    <link rel="shortcut icon" type="image/png" href="favicon-32x32.png">
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-    
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://badhon495.github.io/should-i-retake/">
-    
-    <!-- Theme -->
-    <meta name="theme-color" content="#8dd3e3">
-    
-    <link rel="stylesheet" href="styles.css">
-    <style>
-        .error-page {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            text-align: center;
-            padding: 2rem;
-        }
-        
-        .error-content {
-            max-width: 600px;
-            background: #1e2030;
-            padding: 3rem;
-            border-radius: 24px;
-            border: 1px solid #363a4f;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
-        }
-        
-        .error-code {
-            font-size: 8rem;
-            font-weight: 700;
-            color: #8aadf4;
-            margin-bottom: 1rem;
-            line-height: 1;
-        }
-        
-        .error-message {
-            font-size: 1.5rem;
-            color: #cad3f5;
-            margin-bottom: 2rem;
-        }
-        
-        .error-description {
-            color: #b8c0e0;
-            margin-bottom: 2rem;
-            line-height: 1.6;
-        }
-        
-        .back-home {
-            display: inline-block;
-            background: linear-gradient(135deg, #8aadf4, #c6a0f6);
-            color: #1e2030;
-            padding: 1rem 2rem;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(138, 173, 244, 0.3);
-        }
-        
-        .back-home:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(138, 173, 244, 0.4);
-        }
-        
-        @media (max-width: 768px) {
-            .error-code {
-                font-size: 4rem;
-            }
-            .error-message {
-                font-size: 1.2rem;
-            }
-        }
-    </style>
 </head>
 <body>
-    <div class="error-page">
-        <div class="error-content">
-            <div class="error-code">404</div>
-            <h1 class="error-message">Page Not Found</h1>
-            <p class="error-description">
-                The page you're looking for doesn't exist. It might have been moved, deleted, or you entered the wrong URL.
-            </p>
-            <a href="/should-i-retake/" class="back-home">
-                Go Back to CGPA Calculator
-            </a>
+    <header class="site-header">
+        <a class="site-name" href="/should-i-retake/">Should I Retake?</a>
+        <nav class="site-nav" aria-label="Site">
+            <a href="https://badhon495.github.io/bracu-cgpa-calculator/">Simple version</a>
+            <a href="https://youtu.be/z8ppvBdxTfs">Tutorial</a>
+            <a href="/should-i-retake/faq.html">FAQ</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="prose">
+            <h1>Page not found</h1>
+            <p class="lede">Nothing lives at this address. The link may be old or mistyped.</p>
+            <a class="button primary" href="/should-i-retake/">Go to the calculator</a>
         </div>
-    </div>
+    </main>
 </body>
 </html>
