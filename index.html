@@ -6,7 +6,7 @@
     <title>Should I Retake? | BRACU Retake &amp; CGPA Calculator</title>
     <meta name="description" content="BRACU retake and CGPA calculator for BRAC University students. Upload your grade sheet, change any grade, and see your new CGPA.">
     <meta name="author" content="Badhon">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <meta name="theme-color" content="#d3dbf3" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#10142b" media="(prefers-color-scheme: dark)">
     <link rel="canonical" href="https://badhon495.github.io/should-i-retake/">
@@ -23,15 +23,20 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://badhon495.github.io/should-i-retake/">
     <meta property="og:site_name" content="Should I Retake?">
+    <meta property="og:locale" content="en_US">
     <meta property="og:image" content="https://badhon495.github.io/should-i-retake/og-image.png">
+    <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Should I Retake? A grade sheet with one grade changed from F to B+ in blue pen.">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image:alt" content="Should I Retake? A grade sheet with one grade changed from F to B+ in blue pen.">
+    <meta name="twitter:creator" content="@badhon495">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
+  "@id": "https://badhon495.github.io/should-i-retake/#app",
   "name": "Should I Retake?",
   "alternateName": [
     "BRACU CGPA Calculator",
@@ -41,15 +46,18 @@
   "description": "CGPA and retake calculator for BRAC University students.",
   "url": "https://badhon495.github.io/should-i-retake/",
   "applicationCategory": "EducationalApplication",
-  "operatingSystem": "Web Browser",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
   "offers": {
     "@type": "Offer",
     "price": "0",
-    "priceCurrency": "USD"
+    "priceCurrency": "BDT"
   },
   "author": {
     "@type": "Person",
-    "name": "Badhon"
+    "@id": "https://badhon495.github.io/#person",
+    "name": "Md Sakib Sadman Badhon",
+    "url": "https://badhon495.github.io/"
   },
   "featureList": [
     "PDF grade sheet upload",
@@ -65,7 +73,9 @@
   ],
   "inLanguage": "en",
   "isAccessibleForFree": true,
-  "image": "https://badhon495.github.io/should-i-retake/apple-touch-icon.png"
+  "image": "https://badhon495.github.io/should-i-retake/og-image.png",
+  "screenshot": "https://badhon495.github.io/should-i-retake/screenshots/grades.png",
+  "sameAs": "https://github.com/badhon495/should-i-retake"
 }
     </script>
 
@@ -113,6 +123,21 @@
             </div>
             <p id="inApp" class="in-app" hidden>You opened this inside another app. If choosing a file or downloading does not work, <a id="openChrome">open it in Chrome</a><span id="openMenu">use the app’s menu to open it in your browser</span>.</p>
             <noscript><p>This calculator needs JavaScript to read your grade sheet. Turn it on and reload.</p></noscript>
+        </section>
+
+        <section class="prose about">
+            <div>
+                <h2>How your BRACU CGPA is calculated</h2>
+                <p>Multiply the credits of each course by its grade points, add them up, and divide by the total credits. Three courses of 3 credits with an A (4.00), a C (2.00) and an F (0.00) give a CGPA of 2.00. Retake the F and get a B+ (3.30), and it becomes 3.10. See the <a href="faq.html#grade-scale">BRACU grade scale</a>.</p>
+            </div>
+            <div>
+                <h2>Retake or repeat: which grade counts?</h2>
+                <p>If you retake a course after an F, the best grade counts, and you can retake it twice. If you repeat a course you passed, the latest grade counts, even if it is lower. You can do that once, within two semesters. Read more about the <a href="faq.html#retake-policy">BRACU retake policy</a>.</p>
+            </div>
+            <div>
+                <h2>What you can do here</h2>
+                <p>See which courses raise your CGPA the most, find the average you need for a target CGPA, count the credits left in your degree, and compare two plans. It is free, and your grade sheet stays on your device.</p>
+            </div>
         </section>
 
         <section id="results" class="results" aria-labelledby="sheetTitle" hidden>
@@ -303,8 +328,8 @@
     </main>
 
     <footer class="site-footer">
-        <p>Made by <a href="https://github.com/badhon495">badhon495</a>, not an official BRAC University site.</p>
-        <p>Something wrong? <a href="https://github.com/badhon495/should-i-retake/issues/new">Report a problem on GitHub</a>. Reports are public, so do not attach your grade sheet.</p>
+        <p>Found a mistake? Fix it or report it on <a href="https://github.com/badhon495/should-i-retake">GitHub</a>. Made by <a href="https://badhon495.github.io/" rel="author">Md Sakib Sadman Badhon</a>.</p>
+        <p>Not an official BRAC University site. Reports on GitHub are public, so do not attach your grade sheet.</p>
     </footer>
 
     <input id="fileInput" type="file" accept=".pdf,.xlsx,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>

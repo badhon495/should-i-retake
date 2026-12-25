@@ -1,0 +1,7 @@
+# GitHub Pages turns Markdown files into public pages, so notes and tests are left out.
+exclude:
+  - README.md
+  - plan.md
+  - browser.test.mjs
+  - gradesheet-utils.test.js
+  - seo.test.js

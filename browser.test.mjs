@@ -332,6 +332,19 @@ check('no box covers a course code, even with large text on a small phone', asyn
     }
 });
 
+check('the page fills the screen, with the footer at the bottom', async () => {
+    for (const [width, height] of [[390, 1600], [1920, 1000]]) {
+        await visit();
+        await page(() => localStorage.clear());
+        await visit(width, height);
+        const { body, footer } = await page(() => ({
+            body: document.body.getBoundingClientRect().height,
+            footer: document.querySelector('.site-footer').getBoundingClientRect().bottom
+        }));
+        assert.deepStrictEqual([body, footer], [height, height]);
+    }
+});
+
 check('typed courses, and a sheet with nothing left on it', async () => {
     await visit();
     await page(() => localStorage.clear());

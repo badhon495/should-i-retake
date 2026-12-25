@@ -59,7 +59,10 @@ should-i-retake/
 ├── gradesheet-pdf.js          # Draws the PDF you download
 ├── sw.js                      # Offline support
 ├── gradesheet-utils.test.js   # Tests for the maths
+├── seo.test.js                # Tests for the data search engines and shared links use
 ├── browser.test.mjs           # Tests that use the site in Chrome
+├── llms.txt                   # Summary for AI assistants
+├── _config.yml                # Files that GitHub Pages leaves out
 ├── archivo.woff2              # Archivo font (SIL Open Font License)
 └── screenshots/               # Pictures for this page
 ```

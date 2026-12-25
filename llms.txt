@@ -1,0 +1,21 @@
+# Should I Retake?
+
+> Free CGPA and retake calculator for BRAC University (BRACU) students in Bangladesh. Open a BRACU grade sheet, change any grade, and see the new CGPA. It is a student project, not an official BRAC University site.
+
+- Reads the PDF grade sheet from BRACU, or courses can be typed in.
+- Ranks the best courses to retake, finds the average needed for a target CGPA, counts the credits left in a degree, and compares two plans.
+- The grade sheet is read in the browser and never uploaded. No sign-up.
+- Retake after an F: the best grade counts, up to two retakes.
+- Repeat of a passed course: the latest grade counts, even if it is lower. Once, within two semesters.
+- The BRACU policies page is the authority on these rules. Students should check it before they register.
+
+## Pages
+
+- [Calculator](https://badhon495.github.io/should-i-retake/): the tool, and how a BRACU CGPA is calculated
+- [FAQ](https://badhon495.github.io/should-i-retake/faq.html): retake policy, grade scale, Distinction and probation, privacy, downloads
+
+## Optional
+
+- [BRACU CGPA Calculator](https://badhon495.github.io/bracu-cgpa-calculator/): a simpler version that needs only the current CGPA and credits
+- [Official BRACU policies](https://www.bracu.ac.bd/academics/policies-and-procedures)
+- [Source code](https://github.com/badhon495/should-i-retake): MIT License
