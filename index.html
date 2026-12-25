@@ -2,504 +2,380 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- Google tag (gtag.js) - Fixed for GitHub Pages -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-V8XF8E885L" onerror="console.log('GA failed to load')"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      try {
-        gtag('config', 'G-V8XF8E885L', {
-          'cookie_domain': 'none',
-          'cookie_flags': 'secure;samesite=strict',
-          'storage': 'none'
-        });
-      } catch (error) {
-        // Silently handle GA errors to prevent blocking
-      }
-    </script>
-
-    <!-- Custom Styles (removed duplicate loading) -->
-    
-    <!-- SEO Meta Tags -->
-    <title>Should I Retake? | BRACU Retake & CGPA Calculator</title>
-    <meta name="description" content="BRACU retake calculator for BRAC University students. Analyze grades, understand retake policy, and determine if you should retake courses to improve CGPA.">
-    <meta name="keywords" content="bracu cgpa calculator, brac university cgpa calculator, bracu cg calculator, cgpa calculator bracu, brac cgpa calculator, bracu gpa calculator, bracu grade calculator, cgpa calculation bracu, should i retake, grade analysis tool, academic planning, brac university grade calculator, bracu gpa, bracu cgpa chart, bracu grading system, bracu retake, bracu university retake, bracu retake policy, brac university repeat, repeat and retake policy, bracu repeat policy, bracu course retake, brac university course retake, retake policy brac university, bracu academic retake, bracu semester retake, brac university retake rules, bracu retake guidelines, repeat course bracu, bracu course repeat, brac university repeat rules, bracu academic repeat, retake courses bracu, repeat courses brac university, bracu retake procedure, brac university retake procedure, bracu repeat and retake, retake policy bracu, bracu retake eligibility, brac university retake eligibility, bracu grade improvement, brac university grade improvement">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Should I Retake? | BRACU Retake &amp; CGPA Calculator</title>
+    <meta name="description" content="BRACU retake and CGPA calculator for BRAC University students. Upload your grade sheet, change any grade, and see your new CGPA.">
     <meta name="author" content="Badhon">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <meta name="language" content="English">
-    <meta name="geo.region" content="BD">
-    <meta name="geo.placename" content="Dhaka, Bangladesh">
-    <meta name="geo.position" content="23.8103;90.4125">
-    <meta name="ICBM" content="23.8103, 90.4125">
-    <meta name="revisit-after" content="7 days">
-    <meta name="rating" content="general">
-    <meta name="distribution" content="global">
-    <meta name="category" content="education">
-    <meta name="coverage" content="worldwide">
-    <meta name="target" content="students">
-    <meta name="audience" content="BRAC University students">
-    <meta name="subject" content="CGPA Calculator, Grade Analysis">
-    <meta name="reply-to" content="badhon495@gmail.com">
-    <meta name="owner" content="Badhon">
-    <meta name="url" content="https://badhon495.github.io/should-i-retake/">
-    <meta name="identifier-URL" content="https://badhon495.github.io/should-i-retake/">
-    <meta name="directory" content="submission">
-    <meta name="pagename" content="BRACU CGPA Calculator">
-    <meta name="subtitle" content="Should I Retake? - Free Grade Analysis Tool">
-    <meta name="HandheldFriendly" content="True">
-    <meta name="MobileOptimized" content="320">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="BRACU Calculator">
-    <meta name="application-name" content="BRACU CGPA Calculator">
-    <meta name="msapplication-TileColor" content="#8aadf4">
-    <meta name="msapplication-config" content="browserconfig.xml">
-    <meta name="theme-color" content="#8aadf4">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-touch-fullscreen" content="yes">
-
-    <!-- Open Graph Meta Tags (Facebook, LinkedIn) -->
-    <meta property="og:title" content="Should I Retake? | BRACU Retake & Grade Calculator">
-    <meta property="og:description" content="BRACU retake calculator for BRAC University students. Understand retake policy, analyze grades, and determine if you should retake or repeat courses.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://badhon495.github.io/should-i-retake/">
-    <meta property="og:site_name" content="Should I Retake? - BRACU Retake Calculator">
-    <meta property="og:locale" content="en_US">
-    <meta property="og:image" content="https://badhon495.github.io/should-i-retake/apple-touch-icon.png">
-    <meta property="og:image:secure_url" content="https://badhon495.github.io/should-i-retake/apple-touch-icon.png">
-    <meta property="og:image:width" content="180">
-    <meta property="og:image:height" content="180">
-    <meta property="og:image:alt" content="Should I Retake? - BRACU CGPA Calculator">
-    <meta property="og:image:type" content="image/png">
-
-    <!-- Twitter Card Meta Tags -->
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Should I Retake? | BRACU Retake Calculator">
-    <meta name="twitter:description" content="BRACU retake calculator for BRAC University students. Understand retake policy and determine if you should retake courses.">
-    <meta name="twitter:creator" content="@badhon495">
-    <meta name="twitter:image" content="https://badhon495.github.io/should-i-retake/apple-touch-icon.png">
-    <meta name="twitter:image:alt" content="Should I Retake? - BRACU CGPA Calculator">
-    
-    <!-- Canonical URL -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#d3dbf3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#10142b" media="(prefers-color-scheme: dark)">
     <link rel="canonical" href="https://badhon495.github.io/should-i-retake/">
-    
-    <!-- Manifest and PWA -->
+
+    <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
 
-    <!-- Additional meta tags for search engines -->
-    <meta name="image" content="https://badhon495.github.io/should-i-retake/apple-touch-icon.png">
-    <meta name="thumbnail" content="https://badhon495.github.io/should-i-retake/apple-touch-icon.png">
-    <meta name="msapplication-TileImage" content="https://badhon495.github.io/should-i-retake/apple-touch-icon.png">
-    
-    <!-- Preconnect for performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-    
-    <!-- DNS Prefetch for external resources -->
-    <link rel="dns-prefetch" href="//fonts.googleapis.com">
-    <link rel="dns-prefetch" href="//fonts.gstatic.com">
-    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
-
-    <!-- Preload critical resources for immediate availability -->
-    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" as="script">
-    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js" as="script">
-    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" as="script">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="favicon-32x32.png" sizes="32x32">
-    <link rel="icon" type="image/png" href="favicon-16x16.png" sizes="16x16">
-    <link rel="shortcut icon" type="image/png" href="favicon-32x32.png">
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-    
-    <!-- Critical CSS to prevent FOUC -->
-    <style>
-        /* Critical styles to prevent flash of unstyled content */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: #24273a;
-            min-height: 100vh;
-            line-height: 1.6;
-            color: #cad3f5;
-            opacity: 0;
-            transition: opacity 0.2s ease;
-        }
-        
-        body.loaded {
-            opacity: 1;
-        }
-        
-        /* Initial loader */
-        .initial-loader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: #24273a;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 10000;
-            transition: opacity 0.3s ease;
-        }
-        
-        .initial-loader.hidden {
-            opacity: 0;
-            pointer-events: none;
-        }
-        
-        .loader-content {
-            text-align: center;
-            color: #cad3f5;
-        }
-        
-        .loader-spinner {
-            width: 40px;
-            height: 40px;
-            border: 4px solid #5b6078;
-            border-top: 4px solid #8aadf4;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 0 auto 1rem;
-        }
-        
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        
-        /* Tutorial button styling */
-        .tutorial-btn {
-            background: #ff0000 !important;
-            color: white !important;
-            border: none !important;
-        }
-        
-        .tutorial-btn:hover {
-            background: #cc0000 !important;
-            transform: translateY(-2px) !important;
-        }
-    </style>
-    
-    <!-- Structured Data (JSON-LD) -->
+    <meta property="og:title" content="Should I Retake? | BRACU Retake &amp; CGPA Calculator">
+    <meta property="og:description" content="BRACU retake and CGPA calculator for BRAC University students. Upload your grade sheet, change any grade, and see your new CGPA.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://badhon495.github.io/should-i-retake/">
+    <meta property="og:site_name" content="Should I Retake?">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://badhon495.github.io/should-i-retake/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Should I Retake? A grade sheet with one grade changed from F to B+ in blue pen.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image:alt" content="Should I Retake? A grade sheet with one grade changed from F to B+ in blue pen.">
+    <meta name="twitter:creator" content="@badhon495">
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Should I Retake? - BRACU Retake Calculator",
-      "alternateName": ["BRACU CGPA Calculator", "BRAC University CGPA Calculator", "BRACU CG Calculator", "BRACU Retake Calculator", "BRAC University Retake Calculator", "BRACU Repeat Calculator"],
-      "description": "BRACU retake calculator for BRAC University students. Understand retake policy, analyze grades, and determine if you should retake or repeat courses to improve CGPA.",
-      "url": "https://badhon495.github.io/should-i-retake/",
-      "applicationCategory": "EducationalApplication",
-      "operatingSystem": "Web Browser",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "author": {
-        "@type": "Person",
-        "name": "Badhon",
-        "email": "badhon495@gmail.com"
-      },
-      "publisher": {
-        "@type": "Person",
-        "name": "Badhon"
-      },
-      "keywords": "bracu cgpa calculator, brac university cgpa calculator, bracu cg calculator, cgpa calculator bracu, brac cgpa calculator, bracu gpa calculator, bracu grade calculator, bracu retake, bracu university retake, bracu retake policy, brac university repeat, repeat and retake policy, bracu repeat policy, bracu course retake, brac university course retake, retake policy brac university, bracu academic retake, bracu semester retake, brac university retake rules, bracu retake guidelines, repeat course bracu, bracu course repeat, brac university repeat rules, bracu academic repeat, retake courses bracu, repeat courses brac university, bracu retake procedure, brac university retake procedure, bracu repeat and retake, retake policy bracu, bracu retake eligibility, brac university retake eligibility, bracu grade improvement, brac university grade improvement",
-      "audience": {
-        "@type": "Audience",
-        "audienceType": "BRAC University Students",
-        "geographicArea": {
-          "@type": "Place",
-          "name": "Bangladesh"
-        }
-      },
-      "featureList": [
-        "PDF Grade Sheet Upload",
-        "Excel File Import",
-        "CGPA Calculation",
-        "Grade Analysis",
-        "Course Retake Recommendations",
-        "BRACU Retake Policy Guidance",
-        "Repeat Course Analysis",
-        "Grade Improvement Planning",
-        "Retake Eligibility Assessment",
-        "Academic Performance Evaluation",
-        "Data Privacy (Client-side Processing)",
-        "Mobile Responsive Design",
-        "Real-time Grade Point Editing",
-        "Export to Excel"
-      ],
-      "softwareVersion": "1.0",
-      "datePublished": "2024-01-01",
-      "dateModified": "2025-01-09",
-      "inLanguage": "en-US",
-      "isAccessibleForFree": true,
-      "interactionStatistic": {
-        "@type": "InteractionCounter",
-        "interactionType": "https://schema.org/UseAction",
-        "userInteractionCount": 909
-      },
-      "potentialAction": {
-        "@type": "UseAction",
-        "target": "https://badhon495.github.io/should-i-retake/",
-        "object": {
-          "@type": "Thing",
-          "name": "Calculate CGPA"
-        }
-      },
-      "image": {
-        "@type": "ImageObject",
-        "url": "apple-touch-icon.png",
-        "width": 180,
-        "height": 180
-      },
-      "logo": {
-        "@type": "ImageObject",
-        "url": "apple-touch-icon.png",
-        "width": 180,
-        "height": 180
-      }
-    }
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://badhon495.github.io/should-i-retake/#app",
+  "name": "Should I Retake?",
+  "alternateName": [
+    "BRACU CGPA Calculator",
+    "BRAC University CGPA Calculator",
+    "BRACU Retake Calculator"
+  ],
+  "description": "CGPA and retake calculator for BRAC University students.",
+  "url": "https://badhon495.github.io/should-i-retake/",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BDT"
+  },
+  "author": {
+    "@type": "Person",
+    "@id": "https://badhon495.github.io/#person",
+    "name": "Md Sakib Sadman Badhon",
+    "url": "https://badhon495.github.io/"
+  },
+  "featureList": [
+    "PDF grade sheet upload",
+    "Excel import and export",
+    "CGPA calculation",
+    "PDF grade sheet export",
+    "Retake ranking",
+    "Target CGPA planner",
+    "Average needed this semester",
+    "Semester planner",
+    "Credits left for every BRACU degree",
+    "Compare two plans"
+  ],
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "image": "https://badhon495.github.io/should-i-retake/og-image.png",
+  "screenshot": "https://badhon495.github.io/should-i-retake/screenshots/grades.png",
+  "sameAs": "https://github.com/badhon495/should-i-retake"
+}
     </script>
 
-    <!-- WebSite Structured Data (JSON-LD) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Should I Retake?",
-      "url": "https://badhon495.github.io/should-i-retake/",
-      "description": "BRACU retake calculator for BRAC University students. Understand retake policy, analyze grades, and determine if you should retake or repeat courses.",
-      "inLanguage": "en-US"
-    }
+    <!-- Google Analytics. It is larger than the whole site, so it waits until the page has loaded. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-V8XF8E885L', { cookie_domain: 'none', cookie_flags: 'secure;samesite=strict' });
+      addEventListener('load', () => {
+        const script = document.createElement('script');
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-V8XF8E885L';
+        document.head.append(script);
+      }, { once: true });
     </script>
 
-    <!-- Optimized font loading with optional display to prevent layout shifts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=optional" rel="stylesheet">
-
-    <!-- Critical CSS inline (already present above) -->
-    <!-- Preload critical CSS files -->
-    <link rel="preload" href="styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <link rel="preload" href="animations.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-
-    <!-- Fallback for browsers that don't support preload -->
-    <noscript>
-        <link rel="stylesheet" href="styles.css">
-        <link rel="stylesheet" href="animations.css">
-    </noscript>
-</head>
-<body>
-    <!-- Initial loading screen to prevent FOUC -->
-    <div class="initial-loader" id="initialLoader">
-        <div class="loader-content">
-            <h2>
-                Should I Retake?
-            </h2>
-            <div class="loader-spinner"></div>
-            <p>Loading your grade analysis tool...</p>
-        </div>
-    </div>
-
-    <!-- Main Container -->
-    <div class="container">
-        <!-- Header Section -->
-        <header class="header">
-            <h1>
-                Should I Retake?
-            </h1>
-            <p>Upload your BRACU grade sheet to analyze your performance and determine if you should retake or repeat courses according to BRAC University retake policy</p>
-            <div style="margin-top: 1.5rem; text-align: center;">
-                <button onclick="window.open('https://badhon495.github.io/bracu-cgpa-calculator/', '_blank')" class="simple-calculator-btn">
-                    Simple Version
-                </button>
-                <button onclick="window.open('https://youtu.be/z8ppvBdxTfs', '_blank')" class="simple-calculator-btn tutorial-btn" style="margin-left: 1rem;">
-                    Tutorial
-                </button>
-            </div>
-        </header>
-
-
-        <!-- Upload Section -->
-        <div class="upload-card">
-            <div id="uploadArea" class="upload-area">
-                <div class="upload-icon">
-                    ☁️
-                </div>
-                <div class="upload-text">
-                    <h3>Drop your Grade Sheet or click to browse</h3>
-                    <p>Supports PDF and Excel files (.xlsx, .xls)</p>
-                    <button class="upload-btn" type="button">
-                        Choose File
-                    </button>
-                </div>
-                <input id="fileInput" type="file" accept=".pdf,.xlsx,.xls" class="file-input">
-            </div>
-            
-            <!-- Loading Indicator -->
-            <div id="loadingIndicator" class="loading">
-                <div class="loading-content">
-                    <div class="spinner"></div>
-                    Processing your grade sheet...
-                </div>
-            </div>
-        </section>
-
-        <!-- Results Section -->
-        <section id="resultsSection" class="results-section" aria-label="Grade Analysis Results">
-            
-            <!-- Summary Cards -->
-            <div class="summary-grid">
-                <div class="summary-card">
-                    <h3>Total Courses</h3>
-                    <div class="value">
-                        <div id="totalCourses">0</div>
-                        <div class="courses-breakdown">
-                            Credit: <span id="creditCourses">0</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="summary-card">
-                    <h3>Total Credits</h3>
-                    <div class="value">
-                        <div id="totalCredits">0.00</div>
-                        <div class="credits-breakdown">
-                            Earned: <span id="earnedCredits">0.00</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="summary-card">
-                    <h3>Current CGPA</h3>
-                    <div class="value">
-                        <div id="currentCGPA">0.00</div>
-                        <div class="cgpa-breakdown">
-                            Actual: <span id="currentActualCGPA">0.00</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="summary-card dream-cgpa">
-                    <h3>New CGPA</h3>
-                    <div class="value dream">
-                        <div id="dreamCGPA">0.00</div>
-                        <div class="cgpa-breakdown">
-                            Actual: <span id="dreamActualCGPA">0.00</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Controls Section -->
-            <div class="controls-section">
-                <button id="resetBtn" class="control-btn reset-btn">
-                Reset to Original
-                </button>
-               <div class="export-dropdown">
-                    <button id="exportMenuBtn" class="control-btn export-btn" type="button" aria-haspopup="true" aria-expanded="false">
-                        Export &#9662;
-                    </button>
-                    <div id="exportMenu" class="export-menu" role="menu">
-                        <button id="exportExcelBtn" class="export-menu-item" role="menuitem" type="button">Export to Excel</button>
-                        <button id="exportPdfBtn" class="export-menu-item" role="menuitem" type="button">Export to PDF</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Course Table -->
-            <div class="table-card">
-                <div class="table-header" style="text-align: center;">
-                    <h2>Course Details</h2>
-                </div>
-                <div class="table-container">
-                    <table class="course-table">
-                        <thead>
-                            <tr>
-                                <th>Course Code</th>
-                                <th>Credits Earned</th>
-                                <th>Grade Points <span class="editable-hint">(Editable)</span></th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="courseTableBody">
-                            <!-- Course rows will be dynamically inserted here -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- Add Course Button -->
-            <div class="add-course-section">
-                <button id="addCourseBtn" class="add-course-simple-btn" type="button">
-                    ➕ Add Course
-                </button>
-            </div>
-            
-        </section>
-        </main>
-
-        <!-- FAQ Section Link -->
-        <aside class="faq-link-section" style="margin-top: 2rem; text-align: center;">
-            <p style="font-size: 1.1rem;">If you have any questions regarding this project, <a href="https://badhon495.github.io/should-i-retake/faq" style="color: #7dc4e4; font-weight: 600; text-decoration: underline;">visit the FAQ page</a>.</p>
-        </aside>
-
-        <!-- Error Message -->
-        <div id="errorMessage" class="error-message">
-            <div class="error-content">
-                <strong>⚠️ Error:</strong>
-                <span id="errorText"></span>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- Load PDF.js immediately for first-time users -->
-    <script async src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-
-    <!-- Gradesheet metadata/PDF helper modules (loaded in order before script.js) -->
     <script defer src="gradesheet-utils.js"></script>
     <script defer src="gradesheet-pdf.js"></script>
-
-
-    <!-- Custom JavaScript with defer -->
     <script defer src="script.js"></script>
-    
-    <!-- Loading state management -->
-    <script>
-        
-        // Optimized loader management
-        function hideLoader() {
-            const loader = document.getElementById('initialLoader');
-            const body = document.body;
+</head>
+<body class="home">
+    <header class="site-header">
+        <a class="site-name" href="./" aria-label="Should I Retake?"><img src="favicon.svg" alt="" width="28" height="28"><span>Should I Retake?</span></a>
+        <nav class="site-nav" aria-label="Site">
+            <a href="https://badhon495.github.io/bracu-cgpa-calculator/">Simple version</a>
+            <a href="https://youtu.be/z8ppvBdxTfs">Tutorial</a>
+            <a href="faq.html">FAQ</a>
+        </nav>
+    </header>
 
-            if (loader && body) {
-                loader.classList.add('hidden');
-                body.classList.add('loaded');
-            }
-        }
+    <main>
+        <section id="intro" class="intro">
+            <div>
+                <h1>Should I Retake?</h1>
+                <p class="lede">Open your BRACU grade sheet, try a better grade in any course, and see what your CGPA becomes.</p>
+            </div>
+            <div class="blank-sheet">
+                <div class="blank-head" aria-hidden="true"><span>Course</span><span>Credits</span><span>Grade points</span><span>Grade</span></div>
+                <div class="blank-rows">
+                    <button id="chooseBtn" class="button primary" type="button">Choose grade sheet</button>
+                    <p><span class="drop">or drop it here. </span>PDF from BRACU, or an Excel file you downloaded here.</p>
+                    <p>It is read on your device, not uploaded.</p>
+                    <p>No file? <button id="typeBtn" class="link" type="button">Type your courses in</button></p>
+                </div>
+            </div>
+            <p id="inApp" class="in-app" hidden>You opened this inside another app. If choosing a file or downloading does not work, <a id="openChrome">open it in Chrome</a><span id="openMenu">use the app’s menu to open it in your browser</span>.</p>
+            <noscript><p>This calculator needs JavaScript to read your grade sheet. Turn it on and reload.</p></noscript>
+        </section>
 
-        // Hide loader when DOM is ready
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', hideLoader);
-        } else {
-            hideLoader();
-        }
+        <section class="prose about">
+            <div>
+                <h2>How your BRACU CGPA is calculated</h2>
+                <p>Multiply the credits of each course by its grade points, add them up, and divide by the total credits. Three courses of 3 credits with an A (4.00), a C (2.00) and an F (0.00) give a CGPA of 2.00. Retake the F and get a B+ (3.30), and it becomes 3.10. See the <a href="faq.html#grade-scale">BRACU grade scale</a>.</p>
+            </div>
+            <div>
+                <h2>Retake or repeat: which grade counts?</h2>
+                <p>If you retake a course after an F, the best grade counts, and you can retake it twice. If you repeat a course you passed, the latest grade counts, even if it is lower. You can do that once, within two semesters. Read more about the <a href="faq.html#retake-policy">BRACU retake policy</a>.</p>
+            </div>
+            <div>
+                <h2>What you can do here</h2>
+                <p>See which courses raise your CGPA the most, find the average you need for a target CGPA, count the credits left in your degree, and compare two plans. It is free, and your grade sheet stays on your device.</p>
+            </div>
+        </section>
 
-        // Fallback timeout
-        setTimeout(hideLoader, 2000);
-    </script>
+        <section id="results" class="results" aria-labelledby="sheetTitle" hidden>
+            <div class="panel">
+                <dl class="cgpa">
+                    <div class="new">
+                        <dt>New CGPA</dt>
+                        <dd id="newCGPA" aria-live="polite">0.00</dd>
+                        <dd class="exact"><span id="newExact">0.0000</span> unrounded</dd>
+                    </div>
+                    <div>
+                        <dt>Current</dt>
+                        <dd id="currentCGPA">0.00</dd>
+                        <dd class="exact"><span id="currentExact">0.0000</span> unrounded</dd>
+                    </div>
+                    <div>
+                        <dt>Change</dt>
+                        <dd id="cgpaChange">+0.00</dd>
+                    </div>
+                </dl>
+                <p id="standing" class="standing"></p>
+                <details id="changes" class="fold changes" hidden>
+                    <summary></summary>
+                    <div class="change-row change-head" aria-hidden="true"><span class="what"></span><span>Credits</span><span>Points</span><span>Grade</span></div>
+                    <ul></ul>
+                </details>
+                <details class="fold extra">
+                    <summary>Courses and credits</summary>
+                    <dl class="totals">
+                        <div><dt>Courses</dt><dd id="totalCourses">0</dd></div>
+                        <div><dt>With credit</dt><dd id="creditCourses">0</dd></div>
+                        <div><dt>Total credits</dt><dd id="totalCredits">0.00</dd></div>
+                        <div><dt>Earned credits</dt><dd id="earnedCredits">0.00</dd></div>
+                    </dl>
+                </details>
+                <details class="fold extra">
+                    <summary>Download, reset or open another</summary>
+                    <div class="actions">
+                        <button id="exportPdfBtn" class="button primary" type="button">Download PDF</button>
+                        <button id="exportExcelBtn" class="button" type="button">Download Excel</button>
+                        <button id="resetBtn" class="button" type="button">Reset grades</button>
+                        <button id="replaceBtn" class="button" type="button">Open another sheet</button>
+                    </div>
+                </details>
+            </div>
+
+            <nav id="jump" class="jump" aria-label="Sections">
+                <a href="#retakes">Retakes</a>
+                <a href="#targetForm">Target</a>
+                <a href="#sheet">Grades</a>
+                <a href="#compare">Compare</a>
+            </nav>
+
+            <div class="work">
+                <section id="plan" class="plan" aria-labelledby="retakeTitle">
+                    <details id="retakes" class="fold retakes">
+                        <summary><h2 id="retakeTitle" tabindex="-1">Best courses to retake</h2></summary>
+                        <div class="retakes-head">
+                            <label>if you get
+                                <select id="retakeGrade" autocomplete="off">
+                                    <option value="4.00">A</option>
+                                    <option value="3.70">A-</option>
+                                    <option value="3.30" selected>B+</option>
+                                    <option value="3.00">B</option>
+                                    <option value="2.70">B-</option>
+                                    <option value="2.30">C+</option>
+                                    <option value="2.00">C</option>
+                                </select>
+                            </label>
+                        </div>
+                        <ol id="retakeList"></ol>
+                        <button id="moreRetakes" class="link" type="button" aria-expanded="false"></button>
+                        <p id="retakeCount"></p>
+                        <p>A passed course can be repeated once, within two semesters, and the latest grade counts, even if it is lower. A failed course can be retaken twice, and the best grade counts. Check the <a href="https://www.bracu.ac.bd/academics/policies-and-procedures">BRACU policy</a> before you register.</p>
+                    </details>
+                    <form id="targetForm" class="target" autocomplete="off" novalidate>
+                        <details class="fold">
+                            <summary><h2>Reach a target</h2></summary>
+                            <label class="degree">Degree
+                                <select name="degree"><option value="">Choose your degree</option></select>
+                            </label>
+                            <div class="fields">
+                                <label>Target CGPA
+                                    <input name="target" type="number" inputmode="decimal" min="0.01" max="4" step="any" value="3.50">
+                                </label>
+                                <label>Degree credits
+                                    <input name="degreeCredits" type="number" inputmode="decimal" min="1" max="400" step="any">
+                                </label>
+                            </div>
+                            <p id="creditsLeft"></p>
+                            <p id="targetResult" role="status"></p>
+                            <table id="targetPlan" hidden>
+                                <thead><tr><th id="targetRetake" scope="col"></th><th id="targetValue" scope="col"></th></tr></thead>
+                                <tbody></tbody>
+                            </table>
+                            <h3>This semester</h3>
+                            <label>Credits of new courses
+                                <input name="semesterCredits" type="number" inputmode="decimal" min="1" max="30" step="any" aria-describedby="semesterHint">
+                            </label>
+                            <p id="semesterResult" role="status"></p>
+                            <p id="semesterHint">Count only courses that are not on the sheet. For a retake, change its grade on the sheet.</p>
+                        </details>
+                    </form>
+                </section>
+
+                <div id="sheet" class="sheet">
+                    <div class="sheet-head">
+                        <h1 id="sheetTitle" tabindex="-1">Your grade sheet</h1>
+                        <p id="student"></p>
+                        <p><span id="rememberNote"></span> <button id="rememberBtn" class="link" type="button">Remember on this device</button></p>
+                        <p id="mismatch" class="field-error" hidden></p>
+                    </div>
+                    <table id="courseTable">
+                        <colgroup><col><col class="col-credits"><col class="col-points"><col class="col-grade"><col class="col-remove"></colgroup>
+                        <thead>
+                            <tr>
+                                <th scope="col">Course</th>
+                                <th scope="col">Credits</th>
+                                <th scope="col"><span class="wide">Grade </span>points</th>
+                                <th scope="col">Grade</th>
+                                <td></td>
+                            </tr>
+                        </thead>
+                    </table>
+                    <form id="addCourseForm" class="add-course" autocomplete="off">
+                        <h2>Add a course</h2>
+                        <label>Course code
+                            <input name="code" required maxlength="14" autocomplete="off" placeholder="CSE110" autocapitalize="characters" spellcheck="false"
+                                   pattern="\s*[A-Za-z]{2,4}[\s\-]*[0-9]{3}[\s\-]*[A-Za-z]?[A-Za-z0-9]?\s*" title="Letters then three digits, like CSE110 or EEE102L">
+                        </label>
+                        <label>Credits
+                            <input name="credits" type="number" inputmode="decimal" required min="0.5" max="10" step="any" value="3.00">
+                        </label>
+                        <label>Grade points
+                            <input name="points" type="number" inputmode="decimal" required min="0" max="4" step="any" value="4.00">
+                        </label>
+                        <label>Grade
+                            <select name="letter"></select>
+                        </label>
+                        <label>Semester
+                            <select name="semester"></select>
+                        </label>
+                        <button class="button" type="submit">Add course</button>
+                    </form>
+                </div>
+
+                <section id="compare" class="sheet compare" aria-labelledby="compareTitle">
+                    <details class="fold">
+                        <summary><h2 id="compareTitle">Compare two plans</h2></summary>
+                        <p>Change grades or add courses above and save that as a plan. Then try something else and save the other one.</p>
+                        <table>
+                            <thead><tr><td></td><th scope="col">Plan A</th><th scope="col">Plan B</th></tr></thead>
+                            <tbody>
+                                <tr id="planCgpa"><th scope="row">CGPA</th><td></td><td></td></tr>
+                                <tr id="planLeft"><th scope="row">Credits left</th><td></td><td></td></tr>
+                                <tr id="planChanges"><th scope="row">Changes</th><td></td><td></td></tr>
+                            </tbody>
+                        </table>
+                        <div class="actions">
+                            <button class="button" type="button" data-save="0">Save as Plan A</button>
+                            <button class="button" type="button" data-save="1">Save as Plan B</button>
+                            <button class="button" type="button" data-open="0" hidden>Open Plan A</button>
+                            <button class="button" type="button" data-open="1" hidden>Open Plan B</button>
+                        </div>
+                    </details>
+                </section>
+
+                <section id="trend" class="sheet trend" aria-labelledby="trendTitle" hidden>
+                    <details class="fold">
+                        <summary><h2 id="trendTitle">CGPA by semester</h2></summary>
+                        <p id="trendReadout"></p>
+                        <p id="trendLegend" class="legend" aria-hidden="true"><span>With your changes</span> <span class="before">Original</span></p>
+                        <div class="chart">
+                            <div id="trendTicks" aria-hidden="true"></div>
+                            <div id="trendPlot" class="plot" role="img">
+                                <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline id="trendBefore" class="before" vector-effect="non-scaling-stroke"/><polyline id="trendLine" vector-effect="non-scaling-stroke"/></svg>
+                                <span id="trendCursor" class="cursor"></span>
+                                <span id="trendBeforeDot" class="dot before"></span>
+                                <span id="trendDot" class="dot"></span>
+                            </div>
+                            <div class="ends" aria-hidden="true"><span id="trendFirst"></span><span id="trendLast"></span></div>
+                        </div>
+                        <p class="note">Change a grade on the sheet to compare it with your original CGPA. Tap or point at a semester to see its numbers. A retaken course counts only in the semester of the grade that was kept.</p>
+                    </details>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Found a mistake? Fix it or report it on <a href="https://github.com/badhon495/should-i-retake">GitHub</a>. Made by <a href="https://badhon495.github.io/" rel="author">Md Sakib Sadman Badhon</a>.</p>
+        <p>Not an official BRAC University site. Reports on GitHub are public, so do not attach your grade sheet.</p>
+    </footer>
+
+    <input id="fileInput" type="file" accept=".pdf,.xlsx,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+    <div id="message" class="message">
+        <span id="messageText" role="status"></span>
+        <button id="undoBtn" type="button" hidden>Undo</button>
+    </div>
+
+    <template id="semesterTemplate">
+        <tbody><tr><th scope="rowgroup" colspan="5"><div class="semester"><span class="semester-name"></span> <span class="semester-gpa"></span></div></th></tr></tbody>
+    </template>
+    <template id="courseTemplate">
+        <tr>
+            <td><div class="course"><span class="code"></span><span class="title"></span></div></td>
+            <td>
+                <input class="credits-input" type="number" inputmode="decimal" enterkeyhint="done" min="0" max="10" step="any">
+                <span class="assumed" hidden>Assumed</span>
+                <span class="field-error credits-error" hidden>Use 0 to 10</span>
+            </td>
+            <td>
+                <input class="points-input" type="number" inputmode="decimal" enterkeyhint="done" min="0" max="4" step="any">
+                <span class="field-error points-error" hidden>Use 0 to 4</span>
+                <button class="undo-grade" type="button" tabindex="-1" aria-hidden="true" hidden><s class="old-points"></s></button>
+            </td>
+            <td class="letter"><select class="letter-select"></select>
+                <button class="undo-grade" type="button" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2 2.5 5.5 6 9M3 5.5h6.5a4 4 0 0 1 0 8H5"/></svg><s class="old-letter"></s></button></td>
+            <td><button class="remove-btn" type="button">&times;</button></td>
+        </tr>
+    </template>
+    <template id="changeTemplate">
+        <li class="change-row">
+            <span class="what"><span class="code"></span> <s class="was"></s><span class="state"></span></span>
+            <input class="credits-input" type="number" inputmode="decimal" enterkeyhint="done" min="0" max="10" step="any">
+            <input class="points-input" type="number" inputmode="decimal" enterkeyhint="done" min="0" max="4" step="any">
+            <select class="letter-select"></select>
+            <button class="remove-btn" type="button"><span class="cross">&times;</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2 2.5 5.5 6 9M3 5.5h6.5a4 4 0 0 1 0 8H5"/></svg></button>
+            <span class="field-error" hidden></span>
+        </li>
+    </template>
+    <template id="retakeTemplate">
+        <li>
+            <span class="name"><span class="code"></span><span class="title"></span><span class="limit" hidden></span></span>
+            <span class="from"></span>
+            <span class="gain"></span>
+            <button class="button" type="button">Try</button>
+        </li>
+    </template>
 </body>
 </html>

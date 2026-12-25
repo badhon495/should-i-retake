@@ -1,3 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <text x="50%" y="65%" font-size="70" text-anchor="middle" fill="#8dd3e3" font-family="sans-serif" font-weight="bold">Re</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 6.5 87 87"><style>path{fill:#273992}.hook{fill:none;stroke:#273992;stroke-width:15}@media(prefers-color-scheme:dark){path{fill:#b0bdf7}.hook{stroke:#b0bdf7}}</style><path class="hook" d="M55 71v-4c0-13 23-13 23-31a23 21 0 0 0-46 0v2"/><path d="M13 37h38L32 60zM47.5 78h15v14h-15z"/></svg>

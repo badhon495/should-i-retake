@@ -1,20 +1,54 @@
 {
   "name": "Should I Retake? - BRACU Retake Calculator",
   "short_name": "BRACU Retake",
-  "description": "BRACU retake calculator for BRAC University students. Understand retake policy, analyze grades, and determine if you should retake or repeat courses.",
+  "description": "CGPA and retake calculator for BRAC University students.",
   "start_url": "/should-i-retake/",
   "scope": "/should-i-retake/",
   "display": "standalone",
-  "background_color": "#24273a",
-  "theme_color": "#8dd3e3",
+  "background_color": "#d3dbf3",
+  "theme_color": "#d3dbf3",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50%25' y='65%25' font-size='70' text-anchor='middle' fill='%238dd3e3' font-family='sans-serif' font-weight='bold'%3ERe%3C/text%3E%3C/svg%3E",
-      "sizes": "any",
-      "type": "image/svg+xml"
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
-  "categories": ["education", "utilities"],
-  "lang": "en",
-  "orientation": "portrait-primary"
+  "screenshots": [
+    {
+      "src": "screenshots/phone.png",
+      "sizes": "780x1600",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "The new CGPA on a phone"
+    },
+    {
+      "src": "screenshots/grades.png",
+      "sizes": "1920x1290",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "A grade sheet with one grade changed"
+    }
+  ],
+  "categories": [
+    "education",
+    "utilities"
+  ],
+  "lang": "en"
 }

@@ -1,30 +1,4 @@
 User-agent: *
 Allow: /
 
-# Allow all important pages
-Allow: /index.html
-Allow: /faq.html
-Allow: /styles.css
-Allow: /animations.css
-Allow: /script.js
-Allow: /manifest.json
-Allow: /humans.txt
-Allow: /404.html
-Allow: /browserconfig.xml
-
-# Disallow unnecessary files
-Disallow: /README.md
-Disallow: /README-new.md
-Disallow: /LICENSE
-Disallow: /.git/
-Disallow: /.github/
-Disallow: /Queries.csv
-Disallow: /*.pdf$
-Disallow: /*.xls$
-Disallow: /*.xlsx$
-Disallow: /node_modules/
-Disallow: /temp/
-Disallow: /cache/
-
-# Sitemap location
 Sitemap: https://badhon495.github.io/should-i-retake/sitemap.xml
