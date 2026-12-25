@@ -7,7 +7,7 @@
   <!-- Homepage - highest priority -->
   <url>
     <loc>https://badhon495.github.io/should-i-retake/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -15,7 +15,7 @@
   <!-- FAQ page - high priority for user support -->
   <url>
     <loc>https://badhon495.github.io/should-i-retake/faq.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

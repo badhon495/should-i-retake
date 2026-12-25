@@ -5,18 +5,19 @@
   "start_url": "/should-i-retake/",
   "scope": "/should-i-retake/",
   "display": "standalone",
-  "background_color": "#f5cbd3",
-  "theme_color": "#f5cbd3",
+  "background_color": "#d3dbf3",
+  "theme_color": "#d3dbf3",
   "icons": [
-    {
-      "src": "favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
-    },
     {
       "src": "apple-touch-icon.png",
       "sizes": "180x180",
       "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ],
   "categories": [

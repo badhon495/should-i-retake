@@ -60,8 +60,7 @@ test('finds every course when each cell is on its own line', () => {
     assert.deepStrictEqual(courses.map(c => [c.courseCode, c.gradePoints]), [['CSE110', 4], ['CSE111', 3]]);
 });
 
-test('reads spreadsheets with and without a header, and drops junk codes', () => {
-    assert.strictEqual(utils.parseSheetRows([['CSE110', 3, 4], ['cse 111', '3', '3.00']]).courses.length, 2);
+test('reads its own Excel file, also from the older version, and drops junk codes', () => {
     const { courses, gradeSheetInfo } = utils.parseSheetRows([
         ['Course Code', 'Credits Earned', 'Grade Points', 'Grade', 'Course Title', 'Semester', 'Type'],
         ['CSE110', 3, 3.3, 'B+', 'PROGRAMMING', 'SPRING 2022', 'Retake (RP)'],
@@ -78,7 +77,7 @@ test('reads spreadsheets with and without a header, and drops junk codes', () =>
 
 test('a failed course counts as attempted, and as earned once its grade is raised', () => {
     const course = utils.createCourse({ courseCode: 'MAT120', grade: 'F', credits: 0, gradePoints: 0 });
-    assert.deepStrictEqual(utils.summarize([course]), { courses: 1, creditCourses: 1, credits: 3, earned: 0, cgpa: 0 });
+    assert.deepStrictEqual(utils.summarize([course]), { courses: 1, creditCourses: 1, credits: 3, earned: 0, failed: 3, cgpa: 0 });
     course.gradePoints = 4;
     assert.strictEqual(utils.summarize([course]).earned, 3);
     assert.strictEqual(utils.letterFor(course), 'A');
@@ -126,6 +125,19 @@ test('works out the average needed for a target', () => {
     assert.strictEqual(utils.planTarget(courses, 3.6, 3).needed > 4, true);
     assert.strictEqual(utils.planTarget(courses, 1, 3).needed, 0);
     assert.strictEqual(utils.planTarget(courses, 3.1, 9).needed, 3.13); // 3.1267 rounded up
+});
+
+test('the average needed this semester is enough, with the new courses on the sheet', () => {
+    const make = (courseCode, credits, gradePoints) => utils.createCourse({ courseCode, credits, gradePoints });
+    const courses = [make('AAA100', 3, 3), make('BBB100', 3, 0), make('CCC100', 3, 3.7)]; // the F stays on the sheet
+    for (const credits of [1, 3, 12, 15]) for (let goal = 200; goal <= 400; goal++) {
+        const { needed, best } = utils.planTarget(courses, goal / 100, credits, true);
+        const end = (average) => utils.roundGpa(utils.summarize([...courses, { credits, gradePoints: average }]).cgpa);
+        assert.strictEqual(best, end(4));
+        assert.strictEqual(needed <= 4, best >= goal / 100, `${credits} ${goal}`);
+        if (needed <= 4) assert.ok(end(needed) >= goal / 100);
+        if (needed > 0) assert.ok(end(needed - 0.011) < goal / 100);
+    }
 });
 
 test('shows the letter of the points, not a stale one from an edited spreadsheet', () => {
@@ -195,10 +207,10 @@ test('does not trust a semester total that disagrees with its courses', () => {
     assert.deepStrictEqual([courses[0].credits, courses[0].assumedCredits], [3, true]);
 });
 
-test('spreadsheet codes may carry notes, and unusable rows are counted', () => {
-    const { courses, skipped } = utils.parseSheetRows([...Array(8).fill(['My grades']), ['Course Code', 'Credits', 'Grade Points'],
-        ['CSE110 (RP)', 3, 2], ['cse-111', 3, 3], ['CSE230 RT', 3, 4], ['CSE99999', 3, 4], ['CSE220', 3, ''], ['Total', 9, 3]]);
-    assert.deepStrictEqual(courses.map(c => [c.courseCode, c.retakeType]), [['CSE110', 'RP'], ['CSE111', null], ['CSE230', 'RT']]);
+test('rows of an edited file that cannot be used are counted', () => {
+    const { courses, skipped } = utils.parseSheetRows([['Course Code', 'Credits', 'Grade Points'],
+        ['cse-111', 3, 3], ['CSE99999', 3, 4], ['CSE220', 3, ''], ['Total Courses', 9]]);
+    assert.deepStrictEqual(courses.map(c => c.courseCode), ['CSE111']);
     assert.strictEqual(skipped, 2);
 });
 
@@ -216,10 +228,182 @@ test('the target planner agrees with itself and with rounding', () => {
         const { needed, letter, best } = utils.planTarget(courses, goal / 100, left);
         assert.strictEqual(needed <= 4, best >= goal / 100, `${points} ${left} ${goal}`);
         assert.strictEqual(Boolean(letter), needed <= 4);
-        const end = (average) => utils.roundGpa((9 * points / 100 + average * left) / (9 + left));
+        const end = (average) => utils.roundGpa((9 * points / 100 + average * left) / (points ? 9 + left : Math.max(9, left)));
         if (needed <= 4) assert.ok(end(needed) >= goal / 100);
         if (needed > 0) assert.ok(end(needed - 0.011) < goal / 100);
         checked++;
     }
     assert.ok(checked > 5000);
+});
+
+test('retake steps add up and stop when the target is reached', () => {
+    const courses = [['AAA100', 0], ['BBB100', 2], ['CCC100', 3], ['DDD100', 4]]
+        .map(([courseCode, gradePoints]) => utils.createCourse({ courseCode, credits: 3, gradePoints }));
+    assert.deepStrictEqual(utils.planRetakes(courses, 3, 0, 3.3), [{ courseCode: 'AAA100', cgpa: 3.08, needed: null }]);
+    assert.deepStrictEqual(utils.planRetakes(courses, 3.9, 0, 3.3).map(s => s.cgpa), [3.08, 3.4, 3.48]);
+    const steps = utils.planRetakes(courses, 3.5, 12, 3.3);
+    assert.deepStrictEqual(steps.map(s => s.needed), [4.06, 3.63, 3.53]);
+    const after = courses.map((c, i) => (i === 0 ? { ...c, gradePoints: 3.3 } : c));
+    assert.strictEqual(steps[0].needed, utils.planTarget(after, 3.5, 9).needed);
+});
+
+test('suggests a target just above the CGPA', () => {
+    assert.deepStrictEqual([0, 2.62, 3.7, 3.74, 3.95, 4].map(utils.suggestTarget), [0.1, 2.7, 3.8, 3.8, 4, 4]);
+    for (let i = 0; i < 400; i++) assert.ok(utils.suggestTarget(i / 100) > i / 100, i);
+});
+
+test('semesters are offered and placed by date', () => {
+    const order = ['TRANSFER', 'FALL 2023', 'SPRING 2024'];
+    const { names, next } = utils.semesterChoices(order, [{ semesterName: 'SPRING 2024' }, { semesterName: null }]);
+    assert.strictEqual(next, 'SUMMER 2024');
+    assert.deepStrictEqual(names.slice(0, 6), [...order, 'SUMMER 2024', 'FALL 2024', 'SPRING 2025']);
+    assert.deepStrictEqual(utils.addSemester(['FALL 2023', 'FALL 2024'], 'SPRING 2024'), ['FALL 2023', 'SPRING 2024', 'FALL 2024']);
+    const typed = utils.semesterChoices(['FALL 2022'], [], new Date(2026, 11, 25));
+    assert.strictEqual(typed.next, '');
+    assert.deepStrictEqual([typed.names[0], typed.names.at(-1), typed.names.length], ['SPRING 2021', 'FALL 2028', 24]);
+});
+
+test('follows the BRACU scale: D- is 0.70 and A+ can be chosen', () => {
+    assert.strictEqual(read('CSE110 A 3.00 D- 0.70')[0].gradePoints, 0.7);
+    assert.deepStrictEqual([0.7, 1, 0, 4].map(utils.pointsToLetter), ['D-', 'D', 'F', 'A']);
+    const course = utils.createCourse({ courseCode: 'CSE110', credits: 3, gradePoints: 3 });
+    assert.strictEqual(utils.letterFor({ ...course, gradePoints: 4, pickedLetter: 'A+' }), 'A+');
+    assert.strictEqual(utils.letterFor({ ...course, gradePoints: 3.7, pickedLetter: 'A+' }), 'A-');
+});
+
+test('repeats past the limit come last and stay out of the plan', () => {
+    const make = (courseCode, gradePoints, semesterName, retakeText) =>
+        utils.createCourse({ courseCode, credits: 3, gradePoints, semesterName, retakeText });
+    const courses = [
+        make('OLD100', 1, 'FALL 2023'), make('OLD200', 0, 'FALL 2023'), make('NEW100', 2, 'SPRING 2024'),
+        make('NEW200', 1, 'SUMMER 2024', 'RP'), make('NEW300', 2.3, 'SUMMER 2024'), make('ANY100', 2.7, null)
+    ];
+    assert.deepStrictEqual(utils.rankRetakes(courses, 3).map(r => [r.course.courseCode, r.limit]), [
+        ['OLD200', null], ['NEW100', null], ['NEW300', null], ['ANY100', null], ['OLD100', 'late'], ['NEW200', 'repeated']
+    ]);
+    assert.deepStrictEqual(utils.planRetakes(courses, 4, 0, 3).map(s => s.courseCode), ['OLD200', 'NEW100', 'NEW300', 'ANY100']);
+});
+
+test('finds the program named on a sheet, and never guesses', () => {
+    const credits = (text) => utils.findProgram(text)?.credits;
+    assert.strictEqual(credits('BACHELOR OF SCIENCE IN COMPUTER SCIENCE'), 124);
+    assert.strictEqual(credits('Bachelor of Science in Computer Science & Engineering'), 136);
+    assert.strictEqual(credits('BACHELOR OF BUSINESS ADMINISTRATION'), 130);
+    assert.strictEqual(credits('MASTER OF BUSINESS ADMINISTRATION'), 60);
+    assert.strictEqual(credits('EXECUTIVE MASTER OF BUSINESS ADMINISTRATION'), 45);
+    assert.strictEqual(credits('BACHELOR OF LAWS (HONS.)'), 135);
+    assert.strictEqual(credits('BACHELOR OF SOCIAL SCIENCES IN ECONOMICS'), 120);
+    for (const text of ['BACHELOR OF SCIENCE IN COMPUTER', 'BACHELOR OF SCIENCE IN APPLIED PHYSICS AND', 'PHYSICS', '', undefined]) {
+        assert.strictEqual(utils.findProgram(text), null, text);
+    }
+    assert.strictEqual(new Set(utils.PROGRAMS.map(p => p.name)).size, utils.PROGRAMS.length);
+});
+
+test('credits left include a failed course only once', () => {
+    const make = (courseCode, gradePoints) => utils.createCourse({ courseCode, credits: 3, gradePoints });
+    // 3 of 6 credits earned, 3 left: an A in the retake gives (3 + 4) / 2.
+    assert.strictEqual(utils.planTarget([make('AAA100', 3), make('BBB100', 0)], 3.5, 3).best, 3.5);
+    const [step] = utils.planRetakes([make('AAA100', 3), make('BBB100', 0)], 3.9, 3, 4);
+    assert.deepStrictEqual([step.cgpa, step.needed], [3.5, Infinity]);
+});
+
+test('honours and probation lines', () => {
+    assert.strictEqual(utils.standing(1.9), 'Below 2.00, which means probation. 0.10 to go.');
+    assert.strictEqual(utils.standing(2), '1.50 below Distinction (3.50).');
+    assert.strictEqual(utils.standing(3.495), 'Distinction, and 0.15 below High Distinction (3.65).');
+    assert.strictEqual(utils.standing(3.74), 'High Distinction, and 0.06 below Highest Distinction (3.80).');
+    assert.strictEqual(utils.standing(3.8), 'Highest Distinction, the top level.');
+});
+
+test('describes what a plan changes', () => {
+    const make = (courseCode, gradePoints) => utils.createCourse({ courseCode, credits: 3, gradePoints });
+    const original = [make('AAA100', 0), make('BBB100', 3), make('CCC100', 3.3)];
+    const plan = [{ ...original[0], gradePoints: 3.3 }, { ...original[2], gradePoints: 3.4 }, make('DDD100', 4)];
+    assert.deepStrictEqual(utils.describeChanges(original, plan),
+        ['AAA100 F to B+', 'CCC100 3.30 to 3.40', 'DDD100 added, A', 'BBB100 removed']);
+    assert.deepStrictEqual(utils.describeChanges(original, original), []);
+});
+
+test('P, W and I stay out of the CGPA, even with credits printed', () => {
+    const rows = [['Course Code', 'Credits', 'Grade Points', 'Grade'], ['CSE110', 3, 4, 'A'], ['CSE111', 3, 0, 'F']];
+    for (const [grade, earned] of [['W', 3], ['I', 3], ['P', 6]]) {
+        const { courses } = utils.parseSheetRows([...rows, ['CSE220', 3, 0, grade]]);
+        const { cgpa, credits, earned: got, failed } = utils.summarize(courses);
+        assert.deepStrictEqual([cgpa, credits, got, failed], [2, 6, earned, 3], grade);
+        assert.deepStrictEqual(utils.rankRetakes(courses, 3.3).map(r => r.course.courseCode), ['CSE111']);
+        assert.strictEqual(utils.planTarget(courses, 3, 12).best, 4); // the F is replaced: 3 + 12 credits of A
+        const { summary } = utils.buildGradeSheetData({ student: {}, semesterOrder: [] }, courses).semesters[0];
+        assert.deepStrictEqual([summary.semAttempted, summary.semEarned, summary.gpa], [6, earned, 2]);
+    }
+    const again = utils.parseSheetRows([rows[0], ['CSE110', 3, 3, 'B'], ['CSE110', 3, 0, 'W']]);
+    assert.strictEqual(again.courses[0].grade, 'B'); // withdrawing from a repeat keeps the pass
+});
+
+test('a W can be given a grade, an F too, and gets credits then', () => {
+    const course = utils.createCourse({ courseCode: 'CSE110', credits: 0, gradePoints: 0, grade: 'W' });
+    assert.strictEqual(utils.creditsOnceGraded(course), null);
+    assert.strictEqual(utils.creditsOnceGraded({ ...course, gradePoints: 4 }), 3);
+    const failed = { ...course, pickedLetter: 'F' };
+    assert.deepStrictEqual([utils.letterFor(failed), utils.creditsOnceGraded(failed)], ['F', 3]);
+    assert.deepStrictEqual(utils.describeChanges([course], [failed]), ['CSE110 W to F']);
+});
+
+test('semesters stay in order when the rows of the file were sorted', () => {
+    const { gradeSheetInfo } = utils.parseSheetRows([['Course Code', 'Credits', 'Grade Points', 'Semester'],
+        ['CSE110', 3, 3.7, 'Fall 2024'], ['CSE111', 3, 3, 'SPRING  2024'], ['CSE220', 3, 2, 'Summer 2024'], ['CSE221', 3, 2, '']]);
+    assert.deepStrictEqual(gradeSheetInfo.semesterOrder, ['SPRING 2024', 'SUMMER 2024', 'FALL 2024']);
+});
+
+test('points between two grades go to the closest, the lower one in the middle', () => {
+    const cases = [[3.27, 3.3], [3.14, 3], [3.15, 3], [3.16, 3.3], [3.85, 3.7], [3.86, 4], [2.5, 2.3], [0.35, 0], [0.36, 0.7], [0, 0], [4, 4]];
+    for (const [typed, points] of cases) assert.strictEqual(utils.closestGrade(typed).points, points, String(typed));
+    for (const { points } of utils.GRADE_SCALE) assert.strictEqual(utils.closestGrade(points).points, points);
+});
+
+test('an edited file can use lowercase grades and decimal commas', () => {
+    const { courses } = utils.parseSheetRows([
+        ['Course Code', 'Credits', 'Grade Points', 'Grade'],
+        ['CSE110', '3,00', '3,70', 'a-'],
+        ['CSE111', 3, 0, 'w']
+    ]);
+    assert.strictEqual(utils.summarize(courses).cgpa.toFixed(2), '3.70');
+    assert.strictEqual(utils.letterFor(courses[1]), 'W');
+});
+
+test('the latest repeat counts, unless the sheet marks it NT', () => {
+    const counted = (first, second) => utils.parseGradeSheet(
+        `SEMESTER: FALL 2023\nCSE250 CIRCUITS ${first}\nSEMESTER: SPRING 2024\nCSE250 CIRCUITS ${second}`).courses[0].gradePoints;
+    assert.strictEqual(counted('3.00 B 3.00', '3.00 C 2.00'), 2);
+    assert.strictEqual(counted('3.00 B 3.00', '0.00 F 0.00'), 0);
+    assert.strictEqual(counted('3.00 B (NT) 3.00', '0.00 F (RP) 0.00'), 0);
+    assert.strictEqual(counted('3.00 B 3.00', '3.00 C (NT) 2.00'), 3); // the older rule: the best one
+    assert.strictEqual(counted('3.00 D- 0.70', '0.00 F (NT) 0.00'), 0.7);
+});
+
+test('a kept attempt is listed where it was taken', () => {
+    const { courses } = utils.parseGradeSheet('SEMESTER: FALL 2023\nCSE250 CIRCUITS 3.00 D 1.00\nPHY111 PHYSICS I 3.00 B 3.00\n' +
+        'SEMESTER: SPRING 2024\nENG102 COMPOSITION 3.00 A 4.00\nCSE250 CIRCUITS 3.00 C (RP) 2.00');
+    assert.deepStrictEqual(courses.map(course => course.courseCode), ['PHY111', 'ENG102', 'CSE250']);
+});
+
+test('a P printed with points stays a P until a grade is picked', () => {
+    const course = utils.createCourse({ courseCode: 'MAT092', grade: 'P', credits: 3, gradePoints: 2.7 });
+    assert.strictEqual(utils.letterFor(course), 'P');
+    assert.deepStrictEqual([utils.summarize([course]).credits, utils.summarize([course]).earned], [0, 3]);
+    assert.strictEqual(utils.letterFor({ ...course, pickedLetter: 'B-' }), 'B-');
+    assert.strictEqual(utils.letterFor({ ...course, gradePoints: 3 }), 'B');
+});
+
+test('a code that is not a grade is shown as printed and never counts as an F', () => {
+    for (const [code, earned] of [['P', 3], ['T', 3], ['W', 0], ['I', 0], ['AU', 0], ['R', 0], ['XY', 0]]) {
+        for (const mark of ['', ' (NT)', ' (RT)']) {
+            const { courses } = utils.parseGradeSheet(`SEMESTER: FALL 2023\nCSE110 PROGRAMMING 3.00 ${code}${mark} 0.00\nPHY111 PHYSICS I 3.00 B 3.00`);
+            const { cgpa, earned: total } = utils.summarize(courses);
+            assert.deepStrictEqual([utils.letterFor(courses[0]), cgpa, total], [code, 3, 3 + earned], code + mark);
+        }
+    }
+    for (const grade of ['A+', 'A', 'A-', 'B+', 'D-', 'F']) { // marks do not hide a real grade
+        const points = utils.GRADE_SCALE.find(({ letter }) => letter === grade)?.points ?? 4;
+        assert.strictEqual(utils.letterFor(utils.createCourse({ courseCode: 'CSE110', grade: `${grade} (RP)`, credits: 3, gradePoints: points })), grade);
+    }
 });

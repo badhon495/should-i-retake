@@ -7,8 +7,8 @@
     <meta name="description" content="Answers about the BRACU retake and CGPA calculator: privacy, the official retake policy, downloads, and the simple version.">
     <meta name="author" content="Badhon">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta name="theme-color" content="#f5cbd3" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#171c3a" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#d3dbf3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#10142b" media="(prefers-color-scheme: dark)">
     <link rel="canonical" href="https://badhon495.github.io/should-i-retake/faq.html">
 
     <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -38,7 +38,7 @@
       "name": "Is my grade sheet being stored?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Your grade sheet is read inside your browser and never sent to a server. Reload the page and it is gone. The site uses Google Analytics to count visits."
+        "text": "No. Your grade sheet is read inside your browser and never sent to a server. Reload the page and it is gone, unless you choose “Remember on this device”. Then a copy stays in your browser until you choose “Forget this sheet”. Do not use that on a shared computer. The site uses Google Analytics to count visits."
       }
     },
     {
@@ -51,10 +51,42 @@
     },
     {
       "@type": "Question",
+      "name": "Which grade scale does this use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The BRACU scale used since Fall 2020: A+ and A 4.00, A- 3.70, B+ 3.30, B 3.00, B- 2.70, C+ 2.30, C 2.00, C- 1.70, D+ 1.30, D 1.00, D- 0.70 and F 0.00. P (pass), W (withdrawn), I (incomplete) and AU (audit) do not count toward the CGPA. If you type points in between, like 3.27, they change to the closest grade, 3.30."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does it know how many credits I have left?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It reads your program from the grade sheet, takes the credits BRACU lists for that degree, and subtracts what you have earned. The credits for a degree can change with the curriculum, so check yours and type over the number if it is different. Credits transferred or waived are not on every sheet. If you have some, lower the number by that amount."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find the grades I need this semester?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open your grade sheet, set a target CGPA, and enter the credits of the new courses you are taking under This semester. It shows the semester GPA you need, or the best CGPA you can reach if the target is too high. Leave out courses that are already on the sheet. If you are retaking a course, change its grade on the sheet to the one you expect."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the Distinction and probation notes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "BRACU gives Distinction from a CGPA of 3.50, High Distinction from 3.65 and Highest Distinction from 3.80. Undergraduates enrolled from Summer 2022 are placed on probation below 2.00. Earlier students and some programs have other rules, and honours can have more conditions than the CGPA."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Which grade counts when I take a course again?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "If you repeat a course to improve it (RP on the grade sheet), the latest grade counts, even if it is lower. If you retake a course after an F (RT), the best grade counts. This calculator follows that reading of the current BRACU policy. Older rules were different, so confirm with the Registrar if yours looks wrong."
+        "text": "If you repeat a passed course to improve it (RP on the grade sheet), the latest grade counts, even if it is lower. BRACU used to count the best one, so if your sheet marks an attempt with (NT), meaning it was replaced, the calculator follows that mark. You can do that once, within two semesters of first taking the course. If you retake a course after an F (RT), the best grade counts, and you can retake it twice. This calculator follows the BRACU policies page. Some older BRACU pages say a repeated course cannot get more than a B+, so confirm with the Registrar before you register."
       }
     },
     {
@@ -103,7 +135,7 @@
 </head>
 <body>
     <header class="site-header">
-        <a class="site-name" href="./">Should I Retake?</a>
+        <a class="site-name" href="./"><img src="favicon.svg" alt="" width="28" height="28"><span>Should I Retake?</span></a>
         <nav class="site-nav" aria-label="Site">
             <a href="https://badhon495.github.io/bracu-cgpa-calculator/">Simple version</a>
             <a href="https://youtu.be/z8ppvBdxTfs">Tutorial</a>
@@ -116,13 +148,25 @@
             <h1>Frequently asked questions</h1>
 
             <h2>Is my grade sheet being stored?</h2>
-            <p>No. Your grade sheet is read inside your browser and never sent to a server. Reload the page and it is gone. The site uses Google Analytics to count visits.</p>
+            <p>No. Your grade sheet is read inside your browser and never sent to a server. Reload the page and it is gone, unless you choose “Remember on this device”. Then a copy stays in your browser until you choose “Forget this sheet”. Do not use that on a shared computer. The site uses Google Analytics to count visits.</p>
 
             <h2>Where can I find the official BRACU retake and repeat policy?</h2>
             <p>This calculator only helps you look at your grades. For retake eligibility, procedures and regulations, always go by the <a href="https://www.bracu.ac.bd/academics/policies-and-procedures">official BRACU policies and procedures</a>.</p>
 
+            <h2>Which grade scale does this use?</h2>
+            <p>The BRACU scale used since Fall 2020: A+ and A 4.00, A- 3.70, B+ 3.30, B 3.00, B- 2.70, C+ 2.30, C 2.00, C- 1.70, D+ 1.30, D 1.00, D- 0.70 and F 0.00. P (pass), W (withdrawn), I (incomplete) and AU (audit) do not count toward the CGPA. If you type points in between, like 3.27, they change to the closest grade, 3.30.</p>
+
+            <h2>How does it know how many credits I have left?</h2>
+            <p>It reads your program from the grade sheet, takes the credits BRACU lists for that degree, and subtracts what you have earned. The credits for a degree can change with the curriculum, so check yours and type over the number if it is different. Credits transferred or waived are not on every sheet. If you have some, lower the number by that amount.</p>
+
+            <h2>How do I find the grades I need this semester?</h2>
+            <p>Open your grade sheet, set a target CGPA, and enter the credits of the new courses you are taking under This semester. It shows the semester GPA you need, or the best CGPA you can reach if the target is too high. Leave out courses that are already on the sheet. If you are retaking a course, change its grade on the sheet to the one you expect.</p>
+
+            <h2>What are the Distinction and probation notes?</h2>
+            <p>BRACU gives Distinction from a CGPA of 3.50, High Distinction from 3.65 and Highest Distinction from 3.80. Undergraduates enrolled from Summer 2022 are placed on probation below 2.00. Earlier students and some programs have other rules, and honours can have more conditions than the CGPA.</p>
+
             <h2>Which grade counts when I take a course again?</h2>
-            <p>If you repeat a course to improve it (RP on the grade sheet), the latest grade counts, even if it is lower. If you retake a course after an F (RT), the best grade counts. This calculator follows that reading of the current BRACU policy. Older rules were different, so confirm with the Registrar if yours looks wrong.</p>
+            <p>If you repeat a passed course to improve it (RP on the grade sheet), the latest grade counts, even if it is lower. BRACU used to count the best one, so if your sheet marks an attempt with (NT), meaning it was replaced, the calculator follows that mark. You can do that once, within two semesters of first taking the course. If you retake a course after an F (RT), the best grade counts, and you can retake it twice. This calculator follows the BRACU policies page. Some older BRACU pages say a repeated course cannot get more than a B+, so confirm with the Registrar before you register.</p>
 
             <h2>Why does a failed course say "Assumed" under its credits?</h2>
             <p>The grade sheet prints 0.00 credits for an F, so the calculator assumes 3 credits, or 1 for some labs, when the semester total does not settle it. If that is wrong, type the right number.</p>
@@ -140,5 +184,8 @@
             <p>The <a href="https://badhon495.github.io/bracu-cgpa-calculator/">simple version</a> also calculates your future CGPA, but without a grade sheet. Enter your current CGPA and credits and you are good to go.</p>
         </div>
     </main>
+    <footer class="site-footer">
+        <p>Made by <a href="https://github.com/badhon495">badhon495</a>, not an official BRAC University site.</p>
+    </footer>
 </body>
 </html>
