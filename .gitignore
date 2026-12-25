@@ -1,2 +1,6 @@
 venv
 .vscode
+# Grade sheets are private
+*.pdf
+*.xls
+*.xlsx

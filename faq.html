@@ -2,260 +2,69 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>FAQ</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Custom Styles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FAQ | Should I Retake?</title>
+    <meta name="theme-color" content="#d3dbf3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#10142b" media="(prefers-color-scheme: dark)">
+
+    <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="animations.css">
-    
-    <style>
-        /* FAQ specific overrides */
-        .faq-container {
-            max-width: 1000px;
-            margin: 2rem auto;
-            padding: 0 2rem;
-        }
-        
-        .faq-header {
-            text-align: center;
-            margin-bottom: 3rem;
-            color: #cad3f5;
-            animation: fadeIn 0.8s ease-out;
-        }
-        
-        .faq-header h1 {
-            font-size: 3.5rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 1rem;
-        }
-        
-        .faq-header .icon {
-            font-size: 3rem;
-        }
-        
-        .faq-header p {
-            font-size: 1.25rem;
-            opacity: 0.9;
-            font-weight: 300;
-        }
-        
-        .faq-item {
-            background: rgba(54, 58, 79, 0.8);
-            border: 1px solid rgba(138, 173, 244, 0.2);
-            border-radius: 16px;
-            margin-bottom: 1.5rem;
-            backdrop-filter: blur(20px);
-            transition: all 0.3s ease;
-            animation: slideInUp 0.6s ease-out;
-            animation-fill-mode: both;
-        }
-        
-        .faq-item:nth-child(1) { animation-delay: 0.1s; }
-        .faq-item:nth-child(2) { animation-delay: 0.2s; }
-        .faq-item:nth-child(3) { animation-delay: 0.3s; }
-        .faq-item:nth-child(4) { animation-delay: 0.4s; }
-        .faq-item:nth-child(5) { animation-delay: 0.5s; }
-        
-        .faq-item:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 25px rgba(138, 173, 244, 0.15);
-            border-color: rgba(138, 173, 244, 0.4);
-        }
-        
-        .faq-question {
-            padding: 1.5rem;
-            border-bottom: 1px solid rgba(138, 173, 244, 0.1);
-        }
-        
-        .faq-question h3 {
-            font-size: 1.3rem;
-            margin: 0;
-            color: #000000;
-            font-weight: 600;
-        }
-        
-        .faq-answer {
-            padding: 1.5rem;
-        }
-        
-        .faq-answer p {
-            font-size: 1rem;
-            margin: 0;
-            color: #cad3f5;
-            line-height: 1.6;
-        }
-        
-        .back-link {
-            text-align: center;
-            margin-top: 3rem;
-            animation: fadeIn 1s ease-out 0.5s;
-            animation-fill-mode: both;
-        }
-        
-        .back-link a {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: #8aadf4;
-            text-decoration: none;
-            font-size: 1.1rem;
-            font-weight: 500;
-            padding: 0.75rem 1.5rem;
-            border: 1px solid rgba(138, 173, 244, 0.3);
-            border-radius: 12px;
-            transition: all 0.3s ease;
-            background: rgba(138, 173, 244, 0.1);
-        }
-        
-        .back-link a:hover {
-            background: rgba(138, 173, 244, 0.2);
-            border-color: rgba(138, 173, 244, 0.5);
-            transform: translateY(-1px);
-        }
-        
-        @media (max-width: 768px) {
-            .faq-container {
-                padding: 0 1rem;
-            }
-            
-            .faq-header h1 {
-                font-size: 2.2rem;
-                flex-direction: column;
-                gap: 0.5rem;
-            }
-            
-            .faq-header .icon {
-                font-size: 2.5rem;
-            }
-            
-            .faq-header p {
-                font-size: 1rem;
-                padding: 0 1rem;
-            }
-            
-            .faq-question, .faq-answer {
-                padding: 1rem;
-            }
-            
-            .faq-question h3 {
-                font-size: 1.1rem;
-            }
-            
-            .faq-answer p {
-                font-size: 0.95rem;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .faq-header h1 {
-                font-size: 1.8rem;
-            }
-            
-            .faq-header .icon {
-                font-size: 2rem;
-            }
-            
-            .faq-header p {
-                font-size: 0.9rem;
-            }
-            
-            .faq-question h3 {
-                font-size: 1rem;
-            }
-            
-            .faq-answer p {
-                font-size: 0.9rem;
-            }
-        }
-        
-        @media (max-width: 360px) {
-            .faq-header h1 {
-                font-size: 1.6rem;
-            }
-            
-            .faq-header .icon {
-                font-size: 1.8rem;
-            }
-        }
-    </style>
-    
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
-    <div class="faq-container">
-        <header class="faq-header">
-            <h1>
-                Frequently Asked Questions
-            </h1>
-            <p>Find answers to common questions about this project</p>
-        </header>
-        
-        <div class="faq-item">
-            <div class="faq-question">
-                <h3>Is my grade sheet being stored?</h3>
-            </div>
-            <div class="faq-answer">
-                <p>No, it is not. The website takes the values from your grade sheet and caches them in your browser temporarily. If you reload the page, this data will be removed. We do not store any of your information on our servers.</p>
-            </div>
+    <header class="site-header">
+        <a class="site-name" href="./"><img src="favicon.svg" alt="" width="28" height="28"><span>Should I Retake?</span></a>
+        <nav class="site-nav" aria-label="Site">
+            <a href="https://badhon495.github.io/bracu-cgpa-calculator/">Simple version</a>
+            <a href="https://youtu.be/z8ppvBdxTfs">Tutorial</a>
+            <a href="faq.html" aria-current="page">FAQ</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="prose">
+            <h1>Frequently asked questions</h1>
+
+            <h2 id="privacy">Is my grade sheet being stored?</h2>
+            <p>No. Your grade sheet is read inside your browser and never sent to a server. Reload the page and it is gone, unless you choose “Remember on this device”. Then a copy stays in your browser until you choose “Forget this sheet”. Do not use that on a shared computer.</p>
+
+            <h2>Where can I find the official BRACU retake and repeat policy?</h2>
+            <p>This calculator only helps you look at your grades. For retake eligibility, procedures and regulations, always go by the <a href="https://www.bracu.ac.bd/academics/policies-and-procedures">official BRACU policies and procedures</a>.</p>
+
+            <h2 id="grade-scale">Which grade scale does this use?</h2>
+            <p>The BRACU scale used since Fall 2020: A+ and A 4.00, A- 3.70, B+ 3.30, B 3.00, B- 2.70, C+ 2.30, C 2.00, C- 1.70, D+ 1.30, D 1.00, D- 0.70 and F 0.00. P (pass), W (withdrawn), I (incomplete) and AU (audit) do not count toward the CGPA. If you type points in between, like 3.27, they change to the closest grade, 3.30.</p>
+
+            <h2>How does it know how many credits I have left?</h2>
+            <p>It reads your program from the grade sheet, takes the credits BRACU lists for that degree, and subtracts what you have earned. The credits for a degree can change with the curriculum, so check yours and type over the number if it is different. Credits transferred or waived are not on every sheet. If you have some, lower the number by that amount.</p>
+
+            <h2>How do I find the grades I need this semester?</h2>
+            <p>Open your grade sheet, set a target CGPA, and enter the credits of the new courses you are taking under This semester. It shows the semester GPA you need, or the best CGPA you can reach if the target is too high. Leave out courses that are already on the sheet. If you are retaking a course, change its grade on the sheet to the one you expect.</p>
+
+            <h2 id="distinction-probation">What are the Distinction and probation notes?</h2>
+            <p>BRACU gives Distinction from a CGPA of 3.50, High Distinction from 3.65 and Highest Distinction from 3.80. Undergraduates enrolled from Summer 2022 are placed on probation below 2.00. Earlier students and some programs have other rules, and honours can have more conditions than the CGPA.</p>
+
+            <h2 id="retake-policy">Which grade counts when I take a course again?</h2>
+            <p>If you repeat a passed course to improve it (RP on the grade sheet), the latest grade counts, even if it is lower. BRACU used to count the best one, so if your sheet marks an attempt with (NT), meaning it was replaced, the calculator follows that mark. You can do that once, within two semesters of first taking the course. If you retake a course after an F (RT), the best grade counts, and you can retake it twice. This calculator follows the BRACU policies page. Some older BRACU pages say a repeated course cannot get more than a B+, so confirm with the Registrar before you register.</p>
+
+            <h2>Why does a failed course say "Assumed" under its credits?</h2>
+            <p>The grade sheet prints 0.00 credits for an F, so the calculator assumes 3 credits, or 1 for some labs, when the semester total does not settle it. If that is wrong, type the right number.</p>
+
+            <h2>What is the purpose of this website?</h2>
+            <p>As a BRAC University student, I always had to maintain an Excel sheet to see how much my CGPA would increase if I retook a course, or what GPA I needed to reach my dream CGPA. This was quite a hassle, so I created this website to simplify the process.</p>
+
+            <h2>Can I see the source code?</h2>
+            <p>Yes, here is the <a href="https://github.com/badhon495/should-i-retake">source code</a>. If you think of a feature, create an issue. Even better, implement it and make a pull request. Please give it a star if you can. It helps me out a lot!</p>
+
+            <h2>Can I download what I created here?</h2>
+            <p>Yes, as a PDF grade sheet or an Excel file. You can change the Excel file and open it here again later. The grades in it then become your starting point. The PDF is marked unofficial.</p>
+
+            <h2>What is the simple version?</h2>
+            <p>The <a href="https://badhon495.github.io/bracu-cgpa-calculator/">simple version</a> also calculates your future CGPA, but without a grade sheet. Enter your current CGPA and credits and you are good to go.</p>
         </div>
-        
-        <div class="faq-item">
-            <div class="faq-question">
-                <h3>Where can I find the official BRACU retake and repeat policy?</h3>
-            </div>
-            <div class="faq-answer">
-                <p>This calculator is a tool to help you analyze your grades, but for the official and most up-to-date BRAC University retake and repeat policies, please visit the official BRACU website at <a href="https://www.bracu.ac.bd/academics/policies-and-procedures" target="_blank" rel="noopener noreferrer" style="color: #8bd5ca; text-decoration: underline;">https://www.bracu.ac.bd/academics/policies-and-procedures</a>. Always refer to the official policies for accurate information about retake eligibility, procedures, and academic regulations.</p>
-            </div>
-        </div>
-        
-        <div class="faq-item">
-            <div class="faq-question">
-                <h3>What is the purpose of this website?</h3>
-            </div>
-            <div class="faq-answer">
-                <p>As a BRAC University student, I always had to maintain an Excel sheet to see how much my CGPA would increase if I retook a course, or to determine what GPA I needed to achieve my dream CGPA. This was quite a hassle, so I created this website to simplify the process.</p>
-            </div>
-        </div>
-        
-        <div class="faq-item">
-            <div class="faq-question">
-                <h3>Can I see the source code?</h3>
-            </div>
-            <div class="faq-answer">
-                <p>Absolutely! Here is the <a href="https://github.com/badhon495/should-i-retake" target="_blank" rel="noopener noreferrer">source code</a>. If you think of any features, just create an issue. Even better if you can implement it and make a pull request. Also, please give it a star if you can—it will help me out a lot!</p>
-            </div>
-        </div>
-        
-        <div class="faq-item">
-            <div class="faq-question">
-                <h3>Can I download what I created here?</h3>
-            </div>
-            <div class="faq-answer">
-                <p>Yes, you can download your data in Excel format and make changes to it as needed. You can also upload your modified Excel file to restore your data.</p>
-            </div>
-        </div>
-        
-        <div class="faq-item">
-            <div class="faq-question">
-                <h3>What is the simple version?</h3>
-            </div>
-            <div class="faq-answer">
-                <p>The simple version does the same thing as this website—calculating your future CGPA—but it's more straightforward and user-friendly. You don't need to upload your grade sheet; just provide your current CGPA and credit-related information, and you're good to go. It's perfect for quick calculations when you don't have your grade sheet.</p>
-            </div>
-        </div>
-        
-        <div class="back-link">
-            <a href="index.html">
-                ← Back to Home
-            </a>
-        </div>
-    </div>
+    </main>
+    <footer class="site-footer">
+        <p>Found a mistake? Fix it or report it on <a href="https://github.com/badhon495/should-i-retake">GitHub</a>. Made by <a href="https://badhon495.github.io/" rel="author">Md Sakib Sadman Badhon</a>.</p>
+        <p>Not an official BRAC University site. Reports on GitHub are public, so do not attach your grade sheet.</p>
+    </footer>
 </body>
 </html>
